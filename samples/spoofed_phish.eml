@@ -1,0 +1,24 @@
+Return-Path: <bounce@example.org>
+Received: from unknown.example.net (unknown.example.net [203.0.113.50])
+	by mx.example.org (mx.example.org [198.51.100.10]) with ESMTP id PHISH1
+	for <bob@example.org>; Tue, 22 Dec 2026 16:12:44 +0000
+Authentication-Results: mx.example.org;
+	spf=fail smtp.mailfrom=example.org;
+	dkim=fail header.d=example.net header.s=default;
+	dmarc=fail header.from=example.net
+Received-SPF: fail (mx.example.org: domain of bounce@example.org does not designate 203.0.113.50 as permitted sender) client-ip=203.0.113.50; envelope-from=bounce@example.org; helo=unknown.example.net;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=example.net; s=default;
+	h=from:to:subject:date; bh=cGhpc2hoYXNoZXhhbXBsZTEyMzQ1Njc4OWFiY2RlZmdoaWprbA=;
+	b=ZmFrZXNpZ25hdHVyZWV4YW1wbGUxMjM0NTY3ODkwYWJjZGVmZ2hpamtsbW5vcA==
+From: "Payroll Desk <payroll@example.com>" <notice@example.net>
+Reply-To: Accounts Team <accounts@example.org>
+To: Bob Example <bob@example.org>
+Subject: Urgent: confirm your payroll details
+Date: Tue, 22 Dec 2026 16:12:40 +0000
+Message-ID: <spoofed-phish-001@example.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your payroll profile will be locked unless you confirm your details today.
+
+Payroll Desk

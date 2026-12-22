@@ -1,0 +1,32 @@
+Return-Path: <alice@example.com>
+Received: from mx.example.org (mx.example.org [198.51.100.25])
+	by inbox.example.org (Postfix) with ESMTPS id C3A1F00A
+	for <bob@example.org>; Tue, 22 Dec 2026 15:00:01 +0000
+Received: from outbound.example.com (outbound.example.com [192.0.2.40])
+	by mx.example.org (mx.example.org [198.51.100.10]) with ESMTPS id B29E11
+	for <bob@example.org>; Tue, 22 Dec 2026 15:00:01 +0000
+Received: from laptop.example.com (laptop.example.com [192.0.2.15])
+	by outbound.example.com (Postfix) with ESMTPSA id A18C02
+	for <bob@example.org>; Tue, 22 Dec 2026 15:00:00 +0000
+Authentication-Results: mx.example.org;
+	spf=pass smtp.mailfrom=example.com;
+	dkim=pass header.d=example.com header.s=mail;
+	dmarc=pass header.from=example.com
+Received-SPF: pass (mx.example.org: domain of alice@example.com designates 192.0.2.40 as permitted sender) client-ip=192.0.2.40; envelope-from=alice@example.com; helo=outbound.example.com;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=example.com; s=mail;
+	h=from:to:subject:date:message-id; bh=dGVzdGhhc2gxMjM0NTY3ODkwYWJjZGVmZ2hpamtsbW4=;
+	b=c2lnbmF0dXJlZXhhbXBsZTEyMzQ1Njc4OTBhYmNkZWZnaGlqa2xtbm9wcXJz
+From: Alice Example <alice@example.com>
+To: Bob Example <bob@example.org>
+Subject: Quarterly planning notes
+Date: Tue, 22 Dec 2026 15:00:00 +0000
+Message-ID: <clean-legitimate-001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello Bob,
+
+Please review the planning notes in the shared folder before Thursday.
+
+Thanks,
+Alice

@@ -1,0 +1,37 @@
+Return-Path: <alerts@example.com>
+Received: from mx.example.org (mx.example.org [198.51.100.25])
+	by inbox.example.net (Postfix) with ESMTPS id D4
+	for <ops@example.net>; Tue, 22 Dec 2026 10:14:08 +0000
+Received: from relay.example.org (relay.example.org [198.51.100.40])
+	by mx.example.org (mx.example.org [198.51.100.10]) with ESMTPS id C3
+	for <ops@example.net>; Tue, 22 Dec 2026 10:13:50 +0000
+Received: from queue.example.com (queue.example.com [192.0.2.80])
+	by relay.example.org (relay.example.org [198.51.100.40]) with ESMTP id B2
+	for <ops@example.net>; Tue, 22 Dec 2026 10:14:05 +0000
+Received: from outbound.example.com (outbound.example.com [192.0.2.40])
+	by queue.example.com (queue.example.com [192.0.2.80]) with ESMTPS id A1
+	for <ops@example.net>; Tue, 22 Dec 2026 10:00:02 +0000
+Received: from app.example.com (app.example.com [192.0.2.15])
+	by outbound.example.com (Postfix) with ESMTPSA id A0
+	for <ops@example.net>; Tue, 22 Dec 2026 10:00:00 +0000
+Authentication-Results: mx.example.org;
+	spf=pass smtp.mailfrom=example.com;
+	dkim=pass header.d=example.com header.s=alerts;
+	dmarc=pass header.from=example.com
+ARC-Authentication-Results: i=1; mx.example.org;
+	spf=pass smtp.mailfrom=example.com;
+	dkim=pass header.d=example.com;
+	dmarc=pass header.from=example.com
+Received-SPF: pass (mx.example.org: domain of alerts@example.com designates 192.0.2.80 as permitted sender) client-ip=192.0.2.80; envelope-from=alerts@example.com; helo=queue.example.com;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=example.com; s=alerts;
+	h=from:to:subject:date:message-id; bh=ZGVsYXloYXNoZXhhbXBsZTEyMzQ1Njc4OWFiY2RlZmdoaWo=;
+	b=ZGVsYXlzaWduYXR1cmVleGFtcGxlMTIzNDU2Nzg5MGFiY2RlZmdoaWprbG1u
+From: Example Alerts <alerts@example.com>
+To: Ops Team <ops@example.net>
+Subject: Nightly backup completed
+Date: Tue, 22 Dec 2026 10:00:00 +0000
+Message-ID: <delayed-relay-001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+The nightly backup job finished and the archive is available on the internal share.

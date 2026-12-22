@@ -1,5 +1,8 @@
 # email-header-analyzer
 
+[![CI](https://github.com/dkupratis-debug/email-header-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/dkupratis-debug/email-header-analyzer/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Python CLI that turns a raw `.eml` or header dump into an authentication, routing, and spoofing report for support engineering, IT/security triage, and deliverability troubleshooting.
 
 ## What & Why
